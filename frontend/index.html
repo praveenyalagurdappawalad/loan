@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laxmi Finance - Your Trusted Financial Partner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="brand-logo">
+                <i class="fas fa-om"></i>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">Laxmi Finance</span>
+                <span class="brand-tagline">Prosperity. Trust. Growth.</span>
+            </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#loans"><i class="fas fa-hand-holding-usd"></i> Loans</a></li>
+            <li><a href="#calculator"><i class="fas fa-calculator"></i> Calculator</a></li>
+            <li><a href="#branches"><i class="fas fa-map-marker-alt"></i> Branches</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="#applications"><i class="fas fa-file-alt"></i> Applications</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="notif-bell" id="notifBell" onclick="toggleNotifPanel()" title="Notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+            </button>
+            <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-award"></i> Trusted Since 1995</div>
+            <h1>Welcome to <span class="highlight">Laxmi Finance</span></h1>
+            <p>Empowering your financial dreams with competitive loan rates, expert advisors, and branches across Maharashtra.</p>
+            <div class="hero-btns">
+                <a href="#loans" class="btn btn-primary"><i class="fas fa-hand-holding-usd"></i> Explore Loans</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-headset"></i> Talk to an Expert</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span>₹500Cr+</span>
+                    <p>Loans Disbursed</p>
+                </div>
+                <div class="stat"><span>1L+</span>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat"><span>4</span>
+                    <p>Branch Locations</p>
+                </div>
+                <div class="stat"><span>5.5%</span>
+                    <p>Starting Rate</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <i class="fas fa-chart-line"></i>
+                <div><strong>Smart Financing</strong>
+                    <p>Tailored for you</p>
+                </div>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fas fa-shield-alt"></i>
+                <div><strong>100% Secure</strong>
+                    <p>RBI Regulated</p>
+                </div>
+            </div>
+            <div class="floating-card card-3">
+                <i class="fas fa-bolt"></i>
+                <div><strong>Quick Approval</strong>
+                    <p>Within 24 hours</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Products -->
+    <section id="loans" class="section loans-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Our Products</div>
+                <h2>Loan Products</h2>
+                <p>Competitive rates with flexible repayment options tailored to your needs</p>
+            </div>
+            <div id="loans-grid" class="loans-grid">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading loan products...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Detail Modal -->
+    <div id="loan-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loan-modal')">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- EMI Calculator -->
+    <section id="calculator" class="section calc-section">
+        <div class="calc-bg-overlay"></div>
+        <div class="container" style="position:relative;z-index:1">
+            <div class="section-header light">
+                <div class="section-badge light">Plan Ahead</div>
+                <h2>EMI Calculator</h2>
+                <p>Plan your loan repayment with our smart calculator</p>
+            </div>
+            <div class="calc-wrapper">
+                <div class="calc-form">
+                    <h3><i class="fas fa-sliders-h"></i> Loan Details</h3>
+                    <div class="form-group">
+                        <label><i class="fas fa-rupee-sign"></i> Loan Amount (₹)</label>
+                        <input type="number" id="calc-amount" placeholder="e.g. 500000" min="1000">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-percent"></i> Annual Interest Rate (%)</label>
+                        <input type="number" id="calc-rate" placeholder="e.g. 8.5" step="0.1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Loan Tenure</label>
+                        <div class="tenure-wrapper">
+                            <input type="number" id="calc-months" placeholder="e.g. 5" min="1">
+                            <div class="tenure-toggle">
+                                <button type="button" class="tenure-btn active" id="btn-years" onclick="setTenureMode('years')">Years</button>
+                                <button type="button" class="tenure-btn" id="btn-months" onclick="setTenureMode('months')">Months</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-gold full-width" onclick="calculateEMI()">
+                        <i class="fas fa-calculator"></i> Calculate EMI
+                    </button>
+                </div>
+                <div class="calc-result" id="calc-result" style="display:none">
+                    <h3><i class="fas fa-chart-pie"></i> Loan Summary</h3>
+                    <div class="result-grid">
+                        <div class="result-item highlight-item">
+                            <span class="result-label">Monthly EMI</span>
+                            <span class="result-value emi-value" id="res-emi">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Principal Amount</span>
+                            <span class="result-value" id="res-principal">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Interest</span>
+                            <span class="result-value interest-value" id="res-interest">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Payment</span>
+                            <span class="result-value" id="res-total">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Loan Tenure</span>
+                            <span class="result-value" id="res-tenure">-</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="emi-chart" width="200" height="200"></canvas>
+                        <div class="chart-legend">
+                            <span><span class="legend-dot principal-dot"></span> Principal</span>
+                            <span><span class="legend-dot interest-dot"></span> Interest</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches -->
+    <section id="branches" class="section branches-section">
+        <div class="branches-bg"></div>
+        <div class="container" style="position:relative;z-index:1">
+            <div class="section-header">
+                <div class="section-badge">Find Us</div>
+                <h2>Our Branch Locations</h2>
+                <p>Visit any of our branches across Maharashtra and meet our dedicated team</p>
+            </div>
+            <div id="branches-grid" class="branches-grid">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading branches...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employee Modal -->
+    <div id="employee-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('employee-modal')">&times;</button>
+            <div id="employee-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Notification Detail Modal -->
+    <div id="notif-detail-modal" class="modal">
+        <div class="modal-content notif-detail-modal-content">
+            <button class="modal-close" onclick="closeModal('notif-detail-modal')">&times;</button>
+            <div id="notif-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Get In Touch</div>
+                <h2>Contact Us</h2>
+                <p>Our experts are ready to help you find the right financial solution</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Why Choose Laxmi Finance?</h3>
+                    <ul class="contact-features">
+                        <li><i class="fas fa-check-circle"></i> Quick loan approval in 24-48 hours</li>
+                        <li><i class="fas fa-check-circle"></i> Dedicated relationship manager</li>
+                        <li><i class="fas fa-check-circle"></i> Transparent fee structure</li>
+                        <li><i class="fas fa-check-circle"></i> Flexible repayment options</li>
+                        <li><i class="fas fa-check-circle"></i> No hidden charges</li>
+                        <li><i class="fas fa-check-circle"></i> RBI regulated & FDIC insured</li>
+                    </ul>
+                    <div class="contact-direct">
+                        <div class="contact-item"><i class="fas fa-phone"></i>
+                            <div><strong>Mobile</strong><span>+91 95357 94982</span></div>
+                        </div>
+                        <div class="contact-item"><i class="fas fa-envelope"></i>
+                            <div><strong>Email</strong><span>praveenwalad07@gmail.com</span></div>
+                        </div>
+                        <div class="contact-item"><i class="fas fa-clock"></i>
+                            <div><strong>Working Hours</strong><span>Mon-Sat, 9AM - 6PM</span></div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="submitContact(event)">
+                    <h3><i class="fas fa-paper-plane"></i> Send Us a Message</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="c-name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="c-phone" placeholder="+91-XXXXX-XXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="c-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Loan Interest</label>
+                        <select id="c-loan">
+                            <option value="">Select loan type</option>
+                            <option value="Home Loan">Home Loan</option>
+                            <option value="Personal Loan">Personal Loan</option>
+                            <option value="Auto Loan">Auto Loan</option>
+                            <option value="Business Loan">Business Loan</option>
+                            <option value="Education Loan">Education Loan</option>
+                            <option value="Gold Loan">Gold Loan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message *</label>
+                        <textarea id="c-message" rows="4" placeholder="Tell us about your financial needs..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width" id="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <div id="form-response" class="form-response"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Panel -->
+    <div class="notif-overlay" id="notifOverlay" onclick="toggleNotifPanel()"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+            <div>
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <span id="notif-count-label">No new notifications</span>
+            </div>
+            <div class="notif-header-actions">
+                <button onclick="clearAllNotifications()" title="Clear all"><i class="fas fa-trash-alt"></i></button>
+                <button onclick="toggleNotifPanel()"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="notif-list" id="notifList">
+            <div class="notif-empty">
+                <i class="fas fa-bell-slash"></i>
+                <p>No notifications yet</p>
+                <span>Loan applications will appear here</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications Section -->
+    <section id="applications" class="section applications-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Admin View</div>
+                <h2>Loan Applications</h2>
+                <p>All submitted loan enquiries stored here</p>
+            </div>
+            <div class="apps-toolbar">
+                <div class="apps-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="appSearch" placeholder="Search by name, loan type..." oninput="filterApplications()">
+                </div>
+                <div class="apps-stats" id="appStats">
+                    <span class="app-stat-pill total">0 Total</span>
+                </div>
+                <button class="btn-clear-apps" onclick="clearApplications()"><i class="fas fa-trash"></i> Clear All</button>
+            </div>
+            <div id="applications-list" class="applications-list">
+                <div class="apps-empty">
+                    <i class="fas fa-inbox"></i>
+                    <p>No applications yet</p>
+                    <span>Submitted loan enquiries will appear here</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-glow"></div>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo"><i class="fas fa-om"></i></div>
+                <span>Laxmi Finance</span>
+                <p>Empowering financial dreams across Maharashtra since 1995. Trusted by over 1 lakh families.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#loans"><i class="fas fa-chevron-right"></i> Loan Products</a>
+                <a href="#calculator"><i class="fas fa-chevron-right"></i> EMI Calculator</a>
+                <a href="#branches"><i class="fas fa-chevron-right"></i> Branch Locator</a>
+                <a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a>
+            </div>
+            <div class="footer-links">
+                <h4>Loan Types</h4>
+                <a href="#loans"><i class="fas fa-chevron-right"></i> Home Loan</a>
+                <a href="#loans"><i class="fas fa-chevron-right"></i> Personal Loan</a>
+                <a href="#loans"><i class="fas fa-chevron-right"></i> Business Loan</a>
+                <a href="#loans"><i class="fas fa-chevron-right"></i> Gold Loan</a>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <a href="tel:+919535794982"><i class="fas fa-phone"></i> +91 95357 94982</a>
+                <a href="mailto:praveenwalad07@gmail.com"><i class="fas fa-envelope"></i> praveenwalad07@gmail.com</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Laxmi Finance Pvt. Ltd. All rights reserved. | RBI Registered | CIN: U65910MH1995PTC123456</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

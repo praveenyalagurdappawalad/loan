@@ -553,11 +553,44 @@ function showNotifDetail(id) {
         </div>
         <div class="notif-detail-actions">
             <a href="tel:${n.phone}" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
-            <a href="mailto:${n.email}" class="btn btn-purple"><i class="fas fa-envelope"></i> Send Email</a>
+            <button class="btn btn-purple" onclick="sendReplyEmail(${n.id})"><i class="fas fa-envelope"></i> Send Email</button>
             <button class="btn-outline-danger" onclick="dismissNotification(${n.id});closeModal('notif-detail-modal')"><i class="fas fa-trash"></i> Dismiss</button>
         </div>
     `;
     openModal('notif-detail-modal');
+}
+
+function sendReplyEmail(id) {
+    const n = notifications.find(x => x.id === id);
+    if (!n) return;
+
+    const subject = encodeURIComponent(
+        `Re: Your ${n.loanType} Application - Laxmi Finance`
+    );
+    const body = encodeURIComponent(
+        `Dear ${n.name},
+
+Thank you for reaching out to Laxmi Finance regarding your ${n.loanType} application.
+
+We have received your enquiry and our team will get in touch with you shortly.
+
+Your Application Details:
+- Loan Type : ${n.loanType}
+- Phone     : ${n.phone}
+- Submitted : ${new Date(n.ts).toLocaleString('en-IN')}
+
+Your Message:
+"${n.message}"
+
+For any urgent queries, please call us at +91 95357 94982.
+
+Best Regards,
+Laxmi Finance Team
+praveenwalad07@gmail.com | +91 95357 94982`
+    );
+
+    // Open default mail client with pre-filled content
+    window.location.href = `mailto:${n.email}?subject=${subject}&body=${body}`;
 }
 
 function dismissNotification(id) {
